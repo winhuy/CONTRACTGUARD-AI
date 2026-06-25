@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContractGuard Việt Nam – Hệ thống Rà soát Hợp đồng Tư pháp</title>
+  <meta name="description" content="Phát hiện điều khoản bất lợi trong Hợp đồng Dân sự, Thương mại, Lao động. Neo theo hệ thống luật pháp Việt Nam.">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- html2pdf.js for rich PDF export (local bundle) -->
+  <script src="js/html2pdf.bundle.min.js"></script>
+  <!-- PDF.js for native PDF rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- mammoth.js for DOCX rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+
+<!-- ─── Header ─────────────────────────────── -->
+<header>
+  <a href="#" class="logo" id="logoHome">
+    <div class="logo-icon">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Lotus Petals behind -->
+        <path d="M32 10C28 18 20 22 16 26C22 28 28 30 32 42C36 30 42 28 48 26C44 22 36 18 32 10Z" fill="currentColor" opacity="0.35"/>
+        <!-- Scales of Justice -->
+        <path d="M32 16V44M22 26H42M22 26L18 34H26L22 26ZM42 26L38 34H46L42 26Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Stylized Lạc Bird curve flying upwards -->
+        <path d="M14 42Q26 46 32 38Q38 30 50 30Q42 38 46 46Q36 40 28 44Q22 40 14 42Z" fill="currentColor"/>
+      </svg>
+    </div>
+    <span class="logo-name">ContractGuard Việt Nam</span>
+  </a>
+  <div class="nav-actions">
+    <button class="btn-theme-toggle" id="btnThemeToggle" title="Chuyển đổi sáng/tối">
+      <span id="themeIcon">🌙</span>
+    </button>
+    <button class="btn-header" id="btnOpenApiKey" title="Cấu hình Gemini API Key">
+      <svg viewBox="0 0 24 24"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+      <span id="apiKeyBtnLabel">Gemini API</span>
+    </button>
+  </div>
+</header>
+
+<!-- ─── Main Content ────────────────────────── -->
+<main class="container">
+
+  <!-- Hero -->
+  <section class="hero" id="heroSection">
+    <div class="hero-badge">✦ Hệ thống Trí tuệ Nhân tạo Thẩm định Pháp lý Hợp đồng</div>
+    <h1><span class="grad">Thẩm định Tư pháp & Rà soát</span><br>Rủi ro Hợp đồng</h1>
+    <p>Hệ thống tự động phát hiện bẫy pháp lý, điều khoản mập mờ theo quy chuẩn nghiệp vụ của các Cơ quan Kiểm sát, Tòa án và thực thi pháp luật Việt Nam. Dữ liệu đối chiếu trực tiếp với Thư viện Pháp luật Quốc gia.</p>
+  </section>
+
+  <!-- Upload & Samples -->
+  <section class="upload-section" id="playgroundSection">
+    <div class="upload-card">
+      <div class="upload-tabs">
+        <button class="upload-tab active" id="tabUploadFile">📁 Tải tệp hợp đồng (Ảnh/PDF)</button>
+        <button class="upload-tab" id="tabPasteText">✍️ Dán văn bản trực tiếp</button>
+      </div>
+
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" accept="image/*,application/pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none">
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+        </div>
+        <h3>Kéo & Thả Hợp đồng vào đây</h3>
+        <p>Hỗ trợ <strong>PDF</strong>, <strong>Word (.docx)</strong>, JPG, PNG. Tối đa 10MB.<br>
+        🔒 Thông tin cá nhân tự động được ẩn trước khi gửi AI. PDF/Word sẽ được hiển thị có highlight trực tiếp trên tài liệu gốc.</p>
+      </div>
+
+      <div class="paste-zone" id="pasteZone" style="display:none">
+        <textarea id="pasteTextArea" placeholder="Dán văn bản hợp đồng của bạn tại đây để rà soát... Hệ thống sẽ tự động quét và che thông tin cá nhân nhạy cảm (PII) trước khi gửi đi phân tích."></textarea>
+        <button class="btn-analyze-text" id="btnAnalyzeText">Phân tích Hợp đồng (Bảo mật 🔒)</button>
+      </div>
+      <div class="divider">Hoặc trải nghiệm ngay với hợp đồng mẫu</div>
+      <div class="samples-grid">
+        <button class="sample-btn" data-sample="rental">
+          <span class="sample-tag">Hợp đồng thuê nhà</span>
+          <span class="sample-title">Thuê phòng trọ Sinh viên</span>
+          <span class="sample-desc">Bẫy tăng giá đơn phương, tịch thu cọc vô lý, giá điện vượt khung EVN.</span>
+        </button>
+        <button class="sample-btn" data-sample="loan">
+          <span class="sample-tag">Hợp đồng vay vốn</span>
+          <span class="sample-title">Vay Tiêu dùng Cá nhân</span>
+          <span class="sample-desc">Lãi suất ẩn gấp 3x trần pháp luật, phạt chậm trả chồng chất, đòi nợ khủng bố.</span>
+        </button>
+        <button class="sample-btn" data-sample="insurance">
+          <span class="sample-tag">Hợp đồng bảo hiểm</span>
+          <span class="sample-title">Bảo hiểm Sức khỏe Cá nhân</span>
+          <span class="sample-desc">Định nghĩa bệnh có sẵn mập mờ, thời gian chờ gộp tai nạn, tự ý tăng phí.</span>
+        </button>
+        <button class="sample-btn" data-sample="rental_hue">
+          <span class="sample-tag">Hợp đồng thuê nhà ở</span>
+          <span class="sample-title">Thuê Nhà Riêng Lẻ tại Huế</span>
+          <span class="sample-desc">Căn cứ pháp lý nặng, điều khoản chậm trả bất lợi, thiếu thời hạn báo trước và hoàn cọc.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <section class="loading-overlay" id="loadingOverlay">
+    <div class="scanner-wrap">
+      <div class="scanner-line"></div>
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    </div>
+    <div class="loading-title" id="loadingTitle">Đang phân tích hợp đồng bằng AI...</div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+    <div class="loading-sub" id="loadingSub">Đang kết nối legal-tech engine...</div>
+
+    <!-- AI Activity Terminal -->
+    <div class="ai-terminal" id="aiTerminal">
+      <div class="ai-terminal-header">
+        <div class="terminal-dot" style="background:#FF5F57"></div>
+        <div class="terminal-dot" style="background:#FFBD2E"></div>
+        <div class="terminal-dot" style="background:#28CA41"></div>
+        <span class="terminal-title">ContractGuard AI Engine · Live</span>
+        <div class="terminal-live-dot"></div>
+      </div>
+      <div id="aiActivityLog" class="ai-log-content">
+        <div class="log-entry log-info"><span class="log-prefix">►</span><span class="log-msg">Khởi động phân tích pháp lý...</span></div>
+      </div>
+    </div>
+
+    <!-- Keyword chips -->
+    <div id="keywordChipsArea" class="keyword-chips-area" style="display:none">
+      <div class="kw-chips-label">🔍 Từ khóa pháp lý đã trích xuất:</div>
+      <div id="keywordChipsList" class="kw-chips-list"></div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section class="dashboard" id="dashboard" style="display:none">
+
+    <!-- PII Shield Banner -->
+    <div id="piiShieldBanner" style="display:none; margin-bottom: 0;"></div>
+
+    <!-- Header Actions (Full Width) -->
+    <div class="dash-header">
+      <h2 style="font-size:1.3rem; font-weight:800;">Báo cáo Phân tích Chi tiết</h2>
+      <div class="dash-actions">
+        <button class="btn-act" id="btnReset">
+          <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+          Quét mới
+        </button>
+        <button class="btn-act primary" id="btnPrint">
+          <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+          Xuất PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Overview & Analytics Row -->
+    <div class="dashboard-top-row">
+      <!-- Overview Card -->
+      <div class="overview-card">
+        <div class="overview-top">
+          <div class="score-widget">
+            <svg class="score-svg" viewBox="0 0 120 120">
+              <circle class="score-circle-bg" cx="60" cy="60" r="55"/>
+              <circle class="score-circle-val" id="scoreCircle" cx="60" cy="60" r="55"/>
+            </svg>
+            <div class="score-text">
+              <div class="score-num" id="scoreNum">0</div>
+              <div class="score-lbl">An toàn</div>
+            </div>
+          </div>
+          <div class="overview-info">
+            <div class="contract-meta-row">
+              <span class="meta-label">Phân loại:</span>
+              <select id="selectContractCategory" class="meta-select">
+                <option value="Hợp đồng Thuê nhà">Hợp đồng Thuê nhà</option>
+                <option value="Hợp đồng Vay vốn">Hợp đồng Vay vốn</option>
+                <option value="Hợp đồng Bảo hiểm">Hợp đồng Bảo hiểm</option>
+                <option value="Hợp đồng Mua bán">Hợp đồng Mua bán</option>
+                <option value="Hợp đồng Dịch vụ">Hợp đồng Dịch vụ</option>
+                <option value="Khác">Khác (Thỏa thuận chung)</option>
+              </select>
+              <select id="selectDocumentType" class="meta-select">
+                <option value="formal_contract">Hợp đồng chính thức</option>
+                <option value="annex">Phụ lục hợp đồng</option>
+                <option value="contract_table">Bảng thông tin hợp đồng</option>
+                <option value="informal">Thỏa thuận tự do</option>
+              </select>
+            </div>
+            <h3 id="contractTitle">Tên hợp đồng</h3>
+            <p id="contractSummary">Mô tả tóm tắt hợp đồng.</p>
+            <div class="metrics-row">
+              <span class="metric-pill red"><span id="redCount">0</span> Rủi ro cao</span>
+              <span class="metric-pill yellow"><span id="yellowCount">0</span> Cần lưu ý</span>
+              <span class="metric-pill green"><span id="greenCount">0</span> An toàn</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Comprehension Summary Card (Pass 1 output) ── -->
+      <div class="comp-card" id="comprehensionCard" style="display:none">
+        <div class="comp-card-header" id="comprehensionToggle">
+          <div class="comp-card-title">
+            <svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+            📋 AI đã đọc &amp; Hiểu Hợp đồng – Tóm tắt chi tiết
+          </div>
+          <div class="comp-card-actions">
+            <span class="comp-badge" id="comprehensionBadge">Phân tích 2 bước ✓</span>
+            <button class="comp-toggle-btn" id="compToggleBtn" aria-expanded="true">
+              <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="comp-card-body" id="comprehensionBody">
+          <div class="comp-sections" id="comprehensionSections">
+            <!-- Populated by JS -->
+          </div>
+          <details class="comp-raw-details">
+            <summary>Xem toàn bộ phân tích AI</summary>
+            <div class="comp-raw-text" id="comprehensionRaw"></div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Charts Row: Radar + Donut -->
+      <div class="charts-row">
+        <div class="chart-panel">
+          <div class="chart-panel-title">📡 Biểu đồ Rủi ro 6 chiều</div>
+          <canvas id="radarCanvas" style="width:100%; height:340px;"></canvas>
+        </div>
+        <div class="chart-panel donut-panel">
+          <div class="chart-panel-title">📊 Phân phối</div>
+          <canvas id="donutCanvas"></canvas>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-column layout wrapper (Split-view 60/40) -->
+    <div class="dashboard-grid">
+
+      <!-- LEFT COLUMN (Document Viewer & Panels) - 60% -->
+      <div class="col-left">
+        <!-- Document Viewer -->
+        <div class="doc-viewer">
+          <div class="doc-viewer-header">
+            <div class="doc-viewer-title">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+              Văn bản Hợp đồng
+            </div>
+            <div class="doc-view-tabs" id="docViewTabs" style="display:none">
+              <button class="doc-tab-btn active" id="docTabNative" title="Xem tài liệu gốc với highlight">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM13 9V3.5L18.5 9H13z"/></svg>
+                Tài liệu gốc
+              </button>
+              <button class="doc-tab-btn" id="docTabText" title="Xem văn bản thuần với highlight">
+                <svg viewBox="0 0 24 24"><path d="M3 18h12v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                Văn bản
+              </button>
+            </div>
+          </div>
+          <div class="doc-viewer-body" id="docViewerNative" style="display:none">Đang chờ tải hợp đồng...</div>
+          <div class="doc-viewer-body" id="docViewer">Đang chờ tải hợp đồng...</div>
+        </div>
+
+        <!-- Ambiguous Clause Panel -->
+        <div class="ambiguity-panel" id="ambiguityPanel" style="display:none">
+          <div class="ambiguity-title">⚠️ Điều khoản Mập mờ phát hiện được</div>
+          <div id="ambiguityList"></div>
+        </div>
+
+        <!-- Contract Validator Panel -->
+        <div class="validator-panel" id="validatorPanel" style="display:none">
+          <div class="validator-panel-title">📋 Kiểm tra Định dạng & Chính tả Hợp đồng VN</div>
+          <div id="validatorContent"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (Action Panel - AI Cards) - 40% -->
+      <div class="col-right">
+        <!-- Risk Timeline -->
+        <div class="timeline-panel" id="timelinePanel">
+          <div class="timeline-panel-title">⏱ Dòng thời gian Rủi ro theo Giai đoạn Hợp đồng</div>
+          <div id="timelineContent"></div>
+        </div>
+
+        <!-- Risk Search Bar -->
+        <div class="risk-search-wrap">
+          <div class="risk-search-icon">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          </div>
+          <input type="text" id="riskSearchInput" class="risk-search-input"
+            placeholder="Tìm trong báo cáo: lãi suất, tiền cọc, điều khoản...">
+          <button class="risk-search-clear" id="riskSearchClear" style="display:none" title="Xóa tìm kiếm">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" data-filter="all">Tất cả</button>
+          <button class="tab-btn" data-filter="red">⛔ Rủi ro cao</button>
+          <button class="tab-btn" data-filter="yellow">⚠️ Cần lưu ý</button>
+          <button class="tab-btn" data-filter="green">✅ An toàn</button>
+        </div>
+
+        <!-- Risk Cards List -->
+        <div class="risk-list" id="riskList"></div>
+      </div>
+
+    </div><!-- end 2-col -->
+  </section>
+
+</main>
+
+<!-- ─── Chatbot FAB ──────────────────────────── -->
+<button class="chatbot-fab" id="chatbotFab" title="Hỏi Trợ lý Pháp lý AI">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+  <span class="badge-dot"></span>
+</button>
+
+<!-- ─── Chatbot Panel ────────────────────────── -->
+<div class="chatbot-panel" id="chatbotPanel">
+  <div class="chatbot-header">
+    <div class="chatbot-header-info">
+      <div class="chatbot-avatar">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      </div>
+      <div>
+        <div class="chatbot-name">Trợ lý Pháp lý ContractGuard</div>
+        <div class="chatbot-sub">● Nguồn: Thư viện Pháp luật Việt Nam</div>
+      </div>
+    </div>
+    <button class="chatbot-close-btn" id="chatbotClose">
+      <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-msg bot">
+      <div class="chat-bubble">
+        Xin chào! Tôi là Trợ lý Pháp lý ContractGuard AI 👋<br><br>
+        Tôi có thể giải đáp mọi thắc mắc về hợp đồng đang xem hoặc các câu hỏi pháp lý dân sự Việt Nam. Tất cả tư vấn đều dựa trên <strong>Thư viện Pháp luật Việt Nam</strong>.
+      </div>
+      <div class="chat-time">ContractGuard · Vừa xong</div>
+    </div>
+  </div>
+  <div class="quick-replies" id="quickReplies">
+    <button class="quick-reply" data-msg="Tiền cọc tối đa bao nhiêu là hợp pháp?">💰 Tiền cọc hợp pháp</button>
+    <button class="quick-reply" data-msg="Lãi suất vay tối đa bao nhiêu theo pháp luật?">📊 Lãi suất tối đa</button>
+    <button class="quick-reply" data-msg="Làm sao để từ chối điều khoản bất lợi khi ký hợp đồng?">✍️ Từ chối điều khoản</button>
+    <button class="quick-reply" data-msg="Điều khoản mập mờ trong hợp đồng có giá trị pháp lý không?">⚠️ Điều khoản mập mờ</button>
+  </div>
+  <div class="chatbot-input-row">
+    <textarea class="chatbot-input" id="chatInput" placeholder="Hỏi về hợp đồng hoặc pháp luật VN..." rows="1"></textarea>
+    <button class="chatbot-send" id="chatSend">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ─── API Key Modal ────────────────────────── -->
+<div class="modal-overlay" id="apiKeyModal">
+  <div class="modal-box">
+    <button class="modal-close-btn" id="apiKeyModalClose">
+      <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+    <h3 class="modal-title">🔑 Cấu hình Gemini API</h3>
+    <p class="modal-desc">Mặc định hệ thống chạy Mock Engine tích hợp sẵn. Nhập Gemini API Key để kích hoạt rà soát thật với file tải lên và Chatbot tư vấn AI thời gian thực.</p>
+    <div class="form-group">
+      <label class="form-label" for="apiKeyInput">Gemini API Key</label>
+      <input type="password" class="form-input" id="apiKeyInput" placeholder="AIzaSy...">
+    </div>
+    <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:1rem;">🔒 Key được lưu tại localStorage trên máy của bạn. Không gửi lên bất kỳ server nào của ContractGuard.</div>
+    <div id="apiKeyStatus" style="font-size:0.82rem; margin-bottom:1rem; display:none; padding: 0.5rem 0.75rem; border-radius: 6px;"></div>
+    <div class="modal-actions">
+      <button class="btn-act" id="btnTestKey" style="border-color:rgba(99,102,241,0.3); color:var(--primary-light)">Kiểm tra kết nối</button>
+      <button class="btn-act" id="btnRemoveKey" style="border-color:var(--risk-red-border); color:var(--risk-red)">Xóa Key</button>
+      <button class="btn-act primary" id="btnSaveKey">Lưu & Kích hoạt</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Legal Disclaimer ─────────────────────── -->
+<div class="legal-disclaimer">
+  <div class="disclaimer-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
+  <span><strong>Lưu ý:</strong> ContractGuard AI là công cụ hỗ trợ rà soát pháp lý tham khảo, <strong>không thay thế</strong> cho tư vấn của Luật sư chuyên nghiệp. Mọi phân tích chỉ mang tính chất tham khảo.</span>
+</div>
+
+<!-- Scripts -->
+<script src="js/legal-db.js"></script>
+<script src="js/samples.js?v=10"></script>
+<script src="js/privacy.js?v=10"></script>
+<script src="js/charts.js?v=10"></script>
+<script src="js/validator.js?v=10"></script>
+<script src="js/chatbot.js?v=10"></script>
+<script src="js/pdf-export.js?v=10"></script>
+<script src="js/doc-renderer.js?v=10"></script>
+<script src="js/app.js?v=10"></script>
+</body>
+</html>

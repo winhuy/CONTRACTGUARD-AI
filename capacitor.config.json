@@ -1,0 +1,6 @@
+{
+  "appId": "com.contractguard.ai",
+  "appName": "ContractGuard AI",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
